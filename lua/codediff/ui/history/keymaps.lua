@@ -50,7 +50,7 @@ function M.setup(history, opts)
       elseif node.data and node.data.type == "file" then
         history.on_file_select(node.data)
       end
-    end, vim.tbl_extend("force", map_options, { buffer = split.bufnr, desc = "Select/toggle entry" }))
+    end, vim.tbl_extend("force", map_options, { buf = split.bufnr, desc = "Select/toggle entry" }))
   end
 
   -- Double-click support
@@ -84,7 +84,7 @@ function M.setup(history, opts)
         load_commit_files(node)
       end
     end
-  end, vim.tbl_extend("force", map_options, { buffer = split.bufnr, desc = "Select file" }))
+  end, vim.tbl_extend("force", map_options, { buf = split.bufnr, desc = "Select file" }))
 
   -- Note: next_file/prev_file keymaps are set via view/keymaps.lua:setup_all_keymaps()
   -- which uses set_tab_keymap to set them on all buffers including history panel
@@ -111,7 +111,7 @@ function M.setup(history, opts)
       end
 
       vim.notify("History view: " .. new_mode, vim.log.levels.INFO)
-    end, vim.tbl_extend("force", map_options, { buffer = split.bufnr, desc = "Toggle list/tree view" }))
+    end, vim.tbl_extend("force", map_options, { buf = split.bufnr, desc = "Toggle list/tree view" }))
   end
 
   -- Refresh (R key) - re-fetch commits
@@ -119,7 +119,7 @@ function M.setup(history, opts)
     vim.keymap.set("n", history_keymaps.refresh, function()
       local refresh_module = require("codediff.ui.history.refresh")
       refresh_module.refresh(history)
-    end, vim.tbl_extend("force", map_options, { buffer = split.bufnr, desc = "Refresh history" }))
+    end, vim.tbl_extend("force", map_options, { buf = split.bufnr, desc = "Refresh history" }))
   end
 
   -- Fold keymaps (Vim-style: zo/zO/zc/zC/za/zA/zR/zM — directory nodes only)

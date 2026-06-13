@@ -469,23 +469,23 @@ function M.set_tab_keymap(tabpage, mode, lhs, rhs, opts)
   local base_opts = { noremap = true, silent = true, nowait = true }
 
   if vim.api.nvim_buf_is_valid(sess.original_bufnr) then
-    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buffer = sess.original_bufnr }))
+    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buf = sess.original_bufnr }))
     sess.keymap_buffers[sess.original_bufnr] = true
   end
 
   if vim.api.nvim_buf_is_valid(sess.modified_bufnr) then
-    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buffer = sess.modified_bufnr }))
+    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buf = sess.modified_bufnr }))
     sess.keymap_buffers[sess.modified_bufnr] = true
   end
 
   local explorer = sess.explorer
   if explorer and explorer.bufnr and vim.api.nvim_buf_is_valid(explorer.bufnr) then
-    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buffer = explorer.bufnr }))
+    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buf = explorer.bufnr }))
     sess.keymap_buffers[explorer.bufnr] = true
   end
 
   if sess.result_bufnr and vim.api.nvim_buf_is_valid(sess.result_bufnr) then
-    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buffer = sess.result_bufnr }))
+    vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buf = sess.result_bufnr }))
     sess.keymap_buffers[sess.result_bufnr] = true
   end
 
@@ -506,7 +506,7 @@ function M.clear_tab_keymaps(tabpage)
     end
     for _, key in pairs(keys) do
       if key then
-        pcall(vim.keymap.del, "n", key, { buffer = bufnr })
+        pcall(vim.keymap.del, "n", key, { buf = bufnr })
       end
     end
   end
