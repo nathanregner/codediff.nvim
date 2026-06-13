@@ -520,12 +520,12 @@ function M.setup_all_keymaps(tabpage, original_bufnr, modified_bufnr, is_explore
       return
     end
 
-    -- Prompt for confirmation before discarding (destructive operation)
-    local prompt = string.format("Discard hunk %d?", hunk_idx)
-    local choice = vim.fn.confirm(prompt, "&Discard\n&Cancel", 2, "Warning")
-    if choice ~= 1 then
-      return
-    end
+    -- -- Prompt for confirmation before discarding (destructive operation)
+    -- local prompt = string.format("Discard hunk %d?", hunk_idx)
+    -- local choice = vim.fn.confirm(prompt, "&Discard\n&Cancel", 2, "Warning")
+    -- if choice ~= 1 then
+    --   return
+    -- end
 
     local discard_orig_buf, discard_mod_buf = lifecycle.get_buffers(tabpage)
     if not discard_orig_buf or not discard_mod_buf or not vim.api.nvim_buf_is_valid(discard_orig_buf) or not vim.api.nvim_buf_is_valid(discard_mod_buf) then
