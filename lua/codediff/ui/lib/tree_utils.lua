@@ -151,7 +151,7 @@ function M.setup_fold_keymaps(opts)
   for _, binding in ipairs(fold_bindings) do
     local key = keymaps[binding.key]
     if key then
-      vim.keymap.set("n", key, binding.fn, vim.tbl_extend("force", map_options, { buffer = bufnr, desc = binding.desc }))
+      vim.keymap.set("n", key, binding.fn, vim.tbl_extend("force", map_options, { buf = bufnr, desc = binding.desc }))
     end
   end
 end

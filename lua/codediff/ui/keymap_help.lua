@@ -259,7 +259,7 @@ function M.toggle(tabpage)
       if session then
         session._help_win = nil
       end
-    end, { buffer = buf, nowait = true })
+    end, { buf = buf, nowait = true })
   end
 end
 

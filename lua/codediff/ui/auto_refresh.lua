@@ -215,7 +215,7 @@ function M.enable(bufnr)
   -- Internal changes (user editing)
   vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "TextChangedP" }, {
     group = buf_augroup,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       trigger_diff_update(bufnr)
     end,
@@ -224,7 +224,7 @@ function M.enable(bufnr)
   -- External changes (file modified on disk)
   vim.api.nvim_create_autocmd({ "FileChangedShellPost", "FocusGained" }, {
     group = buf_augroup,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       trigger_diff_update(bufnr)
     end,
@@ -233,7 +233,7 @@ function M.enable(bufnr)
   -- Cleanup on buffer delete/wipe
   vim.api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, {
     group = buf_augroup,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       M.disable(bufnr)
     end,
@@ -323,7 +323,7 @@ function M.enable_for_result(bufnr)
   -- Internal changes (user editing)
   vim.api.nvim_create_autocmd({ "TextChanged", "TextChangedI", "TextChangedP" }, {
     group = buf_augroup,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       trigger_result_diff_update(bufnr)
     end,
@@ -332,7 +332,7 @@ function M.enable_for_result(bufnr)
   -- Cleanup on buffer delete/wipe
   vim.api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, {
     group = buf_augroup,
-    buffer = bufnr,
+    buf = bufnr,
     callback = function()
       M.disable_result(bufnr)
     end,

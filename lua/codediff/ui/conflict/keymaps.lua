@@ -28,10 +28,11 @@ function M.setup_keymaps(tabpage)
     if bufnr and vim.api.nvim_buf_is_valid(bufnr) then
       -- Unbind normal mode do/dp from view keymaps (they don't apply in merge conflict mode)
       if view_keymaps.diff_get then
-        pcall(vim.keymap.del, "n", view_keymaps.diff_get, { buffer = bufnr })
+        vim.print("unmap diff_get")
+        pcall(vim.keymap.del, "n", view_keymaps.diff_get, { buf = bufnr })
       end
       if view_keymaps.diff_put then
-        pcall(vim.keymap.del, "n", view_keymaps.diff_put, { buffer = bufnr })
+        pcall(vim.keymap.del, "n", view_keymaps.diff_put, { buf = bufnr })
       end
 
       -- Accept incoming
@@ -42,7 +43,7 @@ function M.setup_keymaps(tabpage)
           tracking.make_repeatable(function()
             actions.accept_incoming(tabpage)
           end),
-          vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Accept incoming change", expr = true })
+          vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Accept incoming change", expr = true })
         )
       end
 
@@ -54,7 +55,7 @@ function M.setup_keymaps(tabpage)
           tracking.make_repeatable(function()
             actions.accept_current(tabpage)
           end),
-          vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Accept current change", expr = true })
+          vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Accept current change", expr = true })
         )
       end
 
@@ -66,7 +67,7 @@ function M.setup_keymaps(tabpage)
           tracking.make_repeatable(function()
             actions.accept_both(tabpage)
           end),
-          vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Accept both changes", expr = true })
+          vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Accept both changes", expr = true })
         )
       end
 
@@ -78,7 +79,7 @@ function M.setup_keymaps(tabpage)
           tracking.make_repeatable(function()
             actions.discard(tabpage)
           end),
-          vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Discard changes (keep base)", expr = true })
+          vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Discard changes (keep base)", expr = true })
         )
       end
 
@@ -86,41 +87,41 @@ function M.setup_keymaps(tabpage)
       if keymaps.accept_all_incoming then
         vim.keymap.set("n", keymaps.accept_all_incoming, function()
           actions.accept_all_incoming(tabpage)
-        end, vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Accept ALL incoming changes" }))
+        end, vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Accept ALL incoming changes" }))
       end
 
       -- Accept ALL current
       if keymaps.accept_all_current then
         vim.keymap.set("n", keymaps.accept_all_current, function()
           actions.accept_all_current(tabpage)
-        end, vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Accept ALL current changes" }))
+        end, vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Accept ALL current changes" }))
       end
 
       -- Accept ALL both
       if keymaps.accept_all_both then
         vim.keymap.set("n", keymaps.accept_all_both, function()
           actions.accept_all_both(tabpage)
-        end, vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Accept ALL both changes" }))
+        end, vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Accept ALL both changes" }))
       end
 
       -- Discard ALL
       if keymaps.discard_all then
         vim.keymap.set("n", keymaps.discard_all, function()
           actions.discard_all(tabpage)
-        end, vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Discard ALL, reset to base" }))
+        end, vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Discard ALL, reset to base" }))
       end
 
       -- Navigation
       if keymaps.next_conflict then
         vim.keymap.set("n", keymaps.next_conflict, function()
           navigation.navigate_next_conflict(tabpage)
-        end, vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Next conflict" }))
+        end, vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Next conflict" }))
       end
 
       if keymaps.prev_conflict then
         vim.keymap.set("n", keymaps.prev_conflict, function()
           navigation.navigate_prev_conflict(tabpage)
-        end, vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Previous conflict" }))
+        end, vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Previous conflict" }))
       end
 
       -- Vimdiff-style diffget from incoming (2do) - only on result buffer
@@ -131,7 +132,7 @@ function M.setup_keymaps(tabpage)
           tracking.make_repeatable(function()
             diffget.diffget_incoming(tabpage)
           end),
-          vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Get hunk from incoming (2do)", expr = true })
+          vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Get hunk from incoming (2do)", expr = true })
         )
       end
 
@@ -143,7 +144,7 @@ function M.setup_keymaps(tabpage)
           tracking.make_repeatable(function()
             diffget.diffget_current(tabpage)
           end),
-          vim.tbl_extend("force", base_opts, { buffer = bufnr, desc = "Get hunk from current (3do)", expr = true })
+          vim.tbl_extend("force", base_opts, { buf = bufnr, desc = "Get hunk from current (3do)", expr = true })
         )
       end
     end

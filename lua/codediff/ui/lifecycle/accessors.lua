@@ -469,6 +469,9 @@ function M.set_tab_keymap(tabpage, mode, lhs, rhs, opts)
   local base_opts = { noremap = true, silent = true, nowait = true }
 
   if vim.api.nvim_buf_is_valid(sess.original_bufnr) then
+    if lhs == "hg" then
+      vim.print("hg " .. sess.original_bufnr)
+    end
     vim.keymap.set(mode, lhs, rhs, vim.tbl_extend("force", base_opts, opts, { buf = sess.original_bufnr }))
     sess.keymap_buffers[sess.original_bufnr] = true
   end
